@@ -1,0 +1,30 @@
+[project]
+name = "voxora-backend"
+version = "0.1.0"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+  "fastapi>=0.115,<1", "uvicorn[standard]>=0.34,<1",
+  "pydantic>=2.10,<3", "pydantic-settings>=2.8,<3", "httpx>=0.28,<1",
+  "sqlalchemy[asyncio]>=2.0,<2.1", "asyncpg>=0.30,<1", "alembic>=1.15,<2",
+  "aiosqlite>=0.21,<1", "pymongo>=4.13,<5", "tzdata",
+  "langgraph>=1,<2", "langchain>=1,<2", "langchain-google-genai>=4,<5",
+  "langsmith>=0.4,<1", "sarvamai>=0.1,<1"
+]
+
+[project.optional-dependencies]
+rag = ["faiss-cpu>=1.10,<2", "sentence-transformers>=4,<7"]
+
+[dependency-groups]
+dev = ["pytest>=8,<10", "pytest-asyncio>=1,<2", "ruff>=0.11,<1"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+pythonpath = ["."]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 110
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
