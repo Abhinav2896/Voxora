@@ -1,0 +1,10 @@
+{"input":"Fridge is leaking, opposite SBI Bank, same time.","output":{"language":"English","problem":"Fridge is leaking","landmark":"Opposite SBI Bank","same_time":true}}
+{"input":"मशीन से पानी निकल रहा है, बैंक के पास, 10 बजे।","output":{"language":"Hindi","problem":"मशीन से पानी निकल रहा है","landmark":"बैंक के पास","slot":0}}
+{"input":"Mera AC cooling nahi kar raha aur awaaz aa rahi hai, SBI bank ke saamne, 2 se 4 baje.","output":{"language":"Hinglish","problem":"Cooling issue and unusual noise","landmark":"Opposite SBI Bank","slot":2}}
+{"input":"Come sometime after lunch, maybe.","output":{"language":"English","ambiguous_time":true}}
+{"input":"Please cancel my appointment.","output":{"language":"English","intent":"cancel"}}
+{"input":"कल का समय बदल दें, 4 से 6 बजे के बीच।","output":{"language":"Hindi","intent":"reschedule","slot":3}}
+{"input":"There is a burning smell from the appliance.","output":{"language":"English","urgency":"urgent","problem":"Burning smell"}}
+{"input":"Actually, landmark temple nahi, City Park ke paas hai.","output":{"language":"Hinglish","landmark":"Near City Park"}}
+{"input":"Actually, I will not be home.","output":{"language":"English","intent":"unavailable"}}
+{"input":"Mujhe dobara call mat karna.","output":{"language":"Hinglish","intent":"opt_out"}}

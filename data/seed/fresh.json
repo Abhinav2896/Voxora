@@ -1,0 +1,291 @@
+{
+  "date": null,
+  "customers": [
+    {
+      "id": "CUS001",
+      "name": "Priya Mehta",
+      "appliance": "Air conditioner",
+      "address": "House 124, Sector 22, Chandigarh",
+      "locality": "Sector 22",
+      "city": "Chandigarh",
+      "language": "Hinglish",
+      "phone": "+91 98XXX XX212",
+      "optedOut": false
+    },
+    {
+      "id": "CUS002",
+      "name": "Arjun Kapoor",
+      "appliance": "Refrigerator",
+      "address": "House 147, Sector 70, Mohali",
+      "locality": "Sector 70",
+      "city": "Mohali",
+      "language": "English",
+      "phone": "+91 98XXX XX249",
+      "optedOut": false
+    },
+    {
+      "id": "CUS003",
+      "name": "Neha Gupta",
+      "appliance": "Washing machine",
+      "address": "House 170, Sector 11, Panchkula",
+      "locality": "Sector 11",
+      "city": "Panchkula",
+      "language": "Hindi",
+      "phone": "+91 98XXX XX286",
+      "optedOut": false
+    },
+    {
+      "id": "CUS004",
+      "name": "Rohan Malhotra",
+      "appliance": "Microwave",
+      "address": "House 193, Sector 35, Chandigarh",
+      "locality": "Sector 35",
+      "city": "Chandigarh",
+      "language": "English",
+      "phone": "+91 98XXX XX323",
+      "optedOut": false
+    },
+    {
+      "id": "CUS005",
+      "name": "Simran Kaur",
+      "appliance": "Television",
+      "address": "House 216, Phase 7, Mohali",
+      "locality": "Phase 7",
+      "city": "Mohali",
+      "language": "Hinglish",
+      "phone": "+91 98XXX XX360",
+      "optedOut": false
+    },
+    {
+      "id": "CUS006",
+      "name": "Aditya Joshi",
+      "appliance": "Water purifier",
+      "address": "House 239, Sector 8, Chandigarh",
+      "locality": "Sector 8",
+      "city": "Chandigarh",
+      "language": "Hindi",
+      "phone": "+91 98XXX XX397",
+      "optedOut": false
+    },
+    {
+      "id": "CUS007",
+      "name": "Kavita Sharma",
+      "appliance": "Geyser",
+      "address": "House 262, Sector 15, Panchkula",
+      "locality": "Sector 15",
+      "city": "Panchkula",
+      "language": "Hinglish",
+      "phone": "+91 98XXX XX434",
+      "optedOut": false
+    },
+    {
+      "id": "CUS008",
+      "name": "Ishaan Batra",
+      "appliance": "Air conditioner",
+      "address": "House 285, Phase 3B2, Mohali",
+      "locality": "Phase 3B2",
+      "city": "Mohali",
+      "language": "Hindi",
+      "phone": "+91 98XXX XX471",
+      "optedOut": false
+    },
+    {
+      "id": "CUS009",
+      "name": "Aisha Khan",
+      "appliance": "Refrigerator",
+      "address": "House 308, Sector 44, Chandigarh",
+      "locality": "Sector 44",
+      "city": "Chandigarh",
+      "language": "English",
+      "phone": "+91 98XXX XX508",
+      "optedOut": false
+    },
+    {
+      "id": "CUS010",
+      "name": "Manish Arora",
+      "appliance": "Microwave",
+      "address": "House 331, Sector 9, Panchkula",
+      "locality": "Sector 9",
+      "city": "Panchkula",
+      "language": "Hinglish",
+      "phone": "+91 98XXX XX545",
+      "optedOut": false
+    },
+    {
+      "id": "CUS011",
+      "name": "Nisha Sethi",
+      "appliance": "Air conditioner",
+      "address": "House 354, Sector 21, Chandigarh",
+      "locality": "Sector 21",
+      "city": "Chandigarh",
+      "language": "English",
+      "phone": "+91 98XXX XX582",
+      "optedOut": false
+    },
+    {
+      "id": "CUS012",
+      "name": "Kabir Bajaj",
+      "appliance": "Refrigerator",
+      "address": "House 377, Phase 5, Mohali",
+      "locality": "Phase 5",
+      "city": "Mohali",
+      "language": "Hinglish",
+      "phone": "+91 98XXX XX619",
+      "optedOut": false
+    },
+    {
+      "id": "CUS013",
+      "name": "Riya Anand",
+      "appliance": "Washing machine",
+      "address": "House 400, Sector 4, Panchkula",
+      "locality": "Sector 4",
+      "city": "Panchkula",
+      "language": "Hindi",
+      "phone": "+91 98XXX XX656",
+      "optedOut": false
+    },
+    {
+      "id": "CUS014",
+      "name": "Sanjay Gill",
+      "appliance": "Microwave",
+      "address": "House 423, Sector 16, Chandigarh",
+      "locality": "Sector 16",
+      "city": "Chandigarh",
+      "language": "English",
+      "phone": "+91 98XXX XX693",
+      "optedOut": false
+    }
+  ],
+  "technicians": [
+    {
+      "id": "TEC001",
+      "name": "Rahul Sharma",
+      "skills": [
+        "Air conditioner",
+        "Microwave",
+        "Geyser"
+      ]
+    },
+    {
+      "id": "TEC002",
+      "name": "Aman Verma",
+      "skills": [
+        "Refrigerator",
+        "Television",
+        "Air conditioner",
+        "Washing machine"
+      ]
+    },
+    {
+      "id": "TEC003",
+      "name": "Vikram Singh",
+      "skills": [
+        "Washing machine",
+        "Water purifier",
+        "Air conditioner"
+      ]
+    }
+  ],
+  "appointments": [
+    {
+      "id": "APT-1001",
+      "customerId": "CUS001",
+      "tech": 0,
+      "original": 0,
+      "slot": 0,
+      "status": "Pending"
+    },
+    {
+      "id": "APT-1002",
+      "customerId": "CUS002",
+      "tech": 1,
+      "original": 0,
+      "slot": 0,
+      "status": "Pending"
+    },
+    {
+      "id": "APT-1003",
+      "customerId": "CUS003",
+      "tech": 2,
+      "original": 3,
+      "slot": 3,
+      "status": "Pending"
+    },
+    {
+      "id": "APT-1004",
+      "customerId": "CUS004",
+      "tech": 0,
+      "original": 1,
+      "slot": 1,
+      "status": "Pending"
+    },
+    {
+      "id": "APT-1005",
+      "customerId": "CUS005",
+      "tech": 1,
+      "original": 1,
+      "slot": 1,
+      "status": "Pending"
+    },
+    {
+      "id": "APT-1006",
+      "customerId": "CUS006",
+      "tech": 2,
+      "original": 1,
+      "slot": 1,
+      "status": "Pending"
+    },
+    {
+      "id": "APT-1007",
+      "customerId": "CUS007",
+      "tech": 0,
+      "original": 2,
+      "slot": 2,
+      "status": "Pending"
+    },
+    {
+      "id": "APT-1008",
+      "customerId": "CUS008",
+      "tech": 2,
+      "original": 2,
+      "slot": 2,
+      "status": "Pending"
+    },
+    {
+      "id": "APT-1009",
+      "customerId": "CUS009",
+      "tech": 1,
+      "original": 3,
+      "slot": 3,
+      "status": "Pending"
+    },
+    {
+      "id": "APT-1010",
+      "customerId": "CUS010",
+      "tech": 0,
+      "original": 3,
+      "slot": 3,
+      "status": "Pending"
+    }
+  ],
+  "waiting": [
+    {
+      "customerId": "CUS011",
+      "slot": 0
+    },
+    {
+      "customerId": "CUS012",
+      "slot": 1
+    },
+    {
+      "customerId": "CUS013",
+      "slot": 2
+    },
+    {
+      "customerId": "CUS014",
+      "slot": 3
+    }
+  ],
+  "calls": [],
+  "handoffs": []
+}

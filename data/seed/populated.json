@@ -1,0 +1,1224 @@
+{
+  "date": null,
+  "customers": [
+    {
+      "id": "CUS001",
+      "name": "Priya Mehta",
+      "appliance": "Air conditioner",
+      "address": "House 124, Sector 22, Chandigarh",
+      "locality": "Sector 22",
+      "city": "Chandigarh",
+      "language": "Hinglish",
+      "phone": "+91 98XXX XX212",
+      "optedOut": false
+    },
+    {
+      "id": "CUS002",
+      "name": "Arjun Kapoor",
+      "appliance": "Refrigerator",
+      "address": "House 147, Sector 70, Mohali",
+      "locality": "Sector 70",
+      "city": "Mohali",
+      "language": "English",
+      "phone": "+91 98XXX XX249",
+      "optedOut": false
+    },
+    {
+      "id": "CUS003",
+      "name": "Neha Gupta",
+      "appliance": "Washing machine",
+      "address": "House 170, Sector 11, Panchkula",
+      "locality": "Sector 11",
+      "city": "Panchkula",
+      "language": "Hindi",
+      "phone": "+91 98XXX XX286",
+      "optedOut": false
+    },
+    {
+      "id": "CUS004",
+      "name": "Rohan Malhotra",
+      "appliance": "Microwave",
+      "address": "House 193, Sector 35, Chandigarh",
+      "locality": "Sector 35",
+      "city": "Chandigarh",
+      "language": "English",
+      "phone": "+91 98XXX XX323",
+      "optedOut": false
+    },
+    {
+      "id": "CUS005",
+      "name": "Simran Kaur",
+      "appliance": "Television",
+      "address": "House 216, Phase 7, Mohali",
+      "locality": "Phase 7",
+      "city": "Mohali",
+      "language": "Hinglish",
+      "phone": "+91 98XXX XX360",
+      "optedOut": false
+    },
+    {
+      "id": "CUS006",
+      "name": "Aditya Joshi",
+      "appliance": "Water purifier",
+      "address": "House 239, Sector 8, Chandigarh",
+      "locality": "Sector 8",
+      "city": "Chandigarh",
+      "language": "Hindi",
+      "phone": "+91 98XXX XX397",
+      "optedOut": false
+    },
+    {
+      "id": "CUS007",
+      "name": "Kavita Sharma",
+      "appliance": "Geyser",
+      "address": "House 262, Sector 15, Panchkula",
+      "locality": "Sector 15",
+      "city": "Panchkula",
+      "language": "Hinglish",
+      "phone": "+91 98XXX XX434",
+      "optedOut": false
+    },
+    {
+      "id": "CUS008",
+      "name": "Ishaan Batra",
+      "appliance": "Air conditioner",
+      "address": "House 285, Phase 3B2, Mohali",
+      "locality": "Phase 3B2",
+      "city": "Mohali",
+      "language": "Hindi",
+      "phone": "+91 98XXX XX471",
+      "optedOut": false
+    },
+    {
+      "id": "CUS009",
+      "name": "Aisha Khan",
+      "appliance": "Refrigerator",
+      "address": "House 308, Sector 44, Chandigarh",
+      "locality": "Sector 44",
+      "city": "Chandigarh",
+      "language": "English",
+      "phone": "+91 98XXX XX508",
+      "optedOut": false
+    },
+    {
+      "id": "CUS010",
+      "name": "Manish Arora",
+      "appliance": "Microwave",
+      "address": "House 331, Sector 9, Panchkula",
+      "locality": "Sector 9",
+      "city": "Panchkula",
+      "language": "Hinglish",
+      "phone": "+91 98XXX XX545",
+      "optedOut": false
+    },
+    {
+      "id": "CUS011",
+      "name": "Nisha Sethi",
+      "appliance": "Air conditioner",
+      "address": "House 354, Sector 21, Chandigarh",
+      "locality": "Sector 21",
+      "city": "Chandigarh",
+      "language": "English",
+      "phone": "+91 98XXX XX582",
+      "optedOut": false
+    },
+    {
+      "id": "CUS012",
+      "name": "Kabir Bajaj",
+      "appliance": "Refrigerator",
+      "address": "House 377, Phase 5, Mohali",
+      "locality": "Phase 5",
+      "city": "Mohali",
+      "language": "Hinglish",
+      "phone": "+91 98XXX XX619",
+      "optedOut": false
+    },
+    {
+      "id": "CUS013",
+      "name": "Riya Anand",
+      "appliance": "Washing machine",
+      "address": "House 400, Sector 4, Panchkula",
+      "locality": "Sector 4",
+      "city": "Panchkula",
+      "language": "Hindi",
+      "phone": "+91 98XXX XX656",
+      "optedOut": false
+    },
+    {
+      "id": "CUS014",
+      "name": "Sanjay Gill",
+      "appliance": "Microwave",
+      "address": "House 423, Sector 16, Chandigarh",
+      "locality": "Sector 16",
+      "city": "Chandigarh",
+      "language": "English",
+      "phone": "+91 98XXX XX693",
+      "optedOut": false
+    }
+  ],
+  "technicians": [
+    {
+      "id": "TEC001",
+      "name": "Rahul Sharma",
+      "skills": [
+        "Air conditioner",
+        "Microwave",
+        "Geyser"
+      ]
+    },
+    {
+      "id": "TEC002",
+      "name": "Aman Verma",
+      "skills": [
+        "Refrigerator",
+        "Television",
+        "Air conditioner",
+        "Washing machine"
+      ]
+    },
+    {
+      "id": "TEC003",
+      "name": "Vikram Singh",
+      "skills": [
+        "Washing machine",
+        "Water purifier",
+        "Air conditioner"
+      ]
+    }
+  ],
+  "appointments": [
+    {
+      "id": "APT-1001",
+      "customerId": "CUS001",
+      "tech": 0,
+      "original": 0,
+      "slot": 0,
+      "status": "Confirmed",
+      "reason": "Customer confirmed the original visit and service details.",
+      "problem": "AC cooling issue",
+      "landmark": "opposite SBI Bank",
+      "preferred": "10:00-12:00"
+    },
+    {
+      "id": "APT-1002",
+      "customerId": "CUS002",
+      "tech": 1,
+      "original": 0,
+      "slot": 0,
+      "status": "Pending"
+    },
+    {
+      "id": "APT-1003",
+      "customerId": "CUS003",
+      "tech": 2,
+      "original": 3,
+      "slot": 0,
+      "status": "Rescheduled",
+      "reason": "Requested time available. Visit moved to an open slot.",
+      "problem": "मशीन से पानी निकलता है",
+      "landmark": "बैंक के पास",
+      "preferred": "10:00-12:00"
+    },
+    {
+      "id": "APT-1004",
+      "customerId": "CUS004",
+      "tech": 0,
+      "original": 1,
+      "slot": 1,
+      "status": "Human Review",
+      "reason": "Unknown pricing question"
+    },
+    {
+      "id": "APT-1005",
+      "customerId": "CUS005",
+      "tech": 1,
+      "original": 1,
+      "slot": 1,
+      "status": "Confirmed",
+      "reason": "Customer confirmed the original visit and service details.",
+      "problem": "Screen flickers",
+      "landmark": "opposite Civil Hospital",
+      "preferred": "12:00-14:00"
+    },
+    {
+      "id": "APT-1006",
+      "customerId": "CUS006",
+      "tech": 2,
+      "original": 1,
+      "slot": 1,
+      "status": "Pending"
+    },
+    {
+      "id": "APT-1007",
+      "customerId": "CUS007",
+      "tech": 0,
+      "original": 2,
+      "slot": 2,
+      "status": "No Answer"
+    },
+    {
+      "id": "APT-1008",
+      "customerId": "CUS008",
+      "tech": 2,
+      "original": 2,
+      "slot": 2,
+      "status": "Confirmed",
+      "reason": "Customer confirmed the original visit and service details.",
+      "problem": "AC cooling issue hai",
+      "landmark": "mandir ke paas",
+      "preferred": "14:00-16:00"
+    },
+    {
+      "id": "APT-1009",
+      "customerId": "CUS009",
+      "tech": 1,
+      "original": 3,
+      "slot": 3,
+      "status": "Confirmed",
+      "reason": "Customer confirmed the original visit and service details.",
+      "problem": "Freezer not cooling",
+      "landmark": "near City Park",
+      "preferred": "16:00-18:00"
+    },
+    {
+      "id": "APT-1010",
+      "customerId": "CUS010",
+      "tech": 0,
+      "original": 3,
+      "slot": 3,
+      "status": "Pending"
+    }
+  ],
+  "waiting": [
+    {
+      "customerId": "CUS011",
+      "slot": 0
+    },
+    {
+      "customerId": "CUS012",
+      "slot": 1
+    },
+    {
+      "customerId": "CUS013",
+      "slot": 2
+    },
+    {
+      "customerId": "CUS014",
+      "slot": 3
+    }
+  ],
+  "calls": [
+    {
+      "id": "CAL-2007",
+      "appointmentId": "APT-1001",
+      "duration": 64,
+      "phase": "Completed",
+      "messages": [
+        {
+          "role": "System",
+          "text": "Outbound call started",
+          "time": 0
+        },
+        {
+          "role": "Voxora",
+          "text": "Hello, this is Voxora calling to confirm your appliance repair visit scheduled for tomorrow. Press 1 to confirm, 2 to cancel, or 3 to reschedule.",
+          "time": 10666
+        },
+        {
+          "role": "Keypad",
+          "text": "1",
+          "time": 21333
+        },
+        {
+          "role": "Voxora",
+          "text": "Thank you. What’s wrong with the appliance? Please share a nearby landmark and your preferred time, too.",
+          "time": 32000
+        },
+        {
+          "role": "Customer",
+          "text": "AC cooling issue, opposite SBI Bank, 10 AM",
+          "time": 42666
+        },
+        {
+          "role": "Voxora",
+          "text": "Thank you. Your visit is confirmed for 10 AM – 12 PM tomorrow.",
+          "time": 53333
+        },
+        {
+          "role": "System",
+          "text": "Call ended · Confirmed",
+          "time": 64000
+        }
+      ],
+      "events": [
+        {
+          "text": "Calling Agent initialized",
+          "time": 0
+        },
+        {
+          "text": "Customer answered",
+          "time": 5333
+        },
+        {
+          "text": "Customer pressed 1",
+          "time": 10666
+        },
+        {
+          "text": "Calling Agent · Completed",
+          "time": 16000
+        },
+        {
+          "text": "Detail Agent · Active",
+          "time": 21333
+        },
+        {
+          "text": "Preferred time detected · 10:00-12:00",
+          "time": 26666
+        },
+        {
+          "text": "Appliance problem collected",
+          "time": 32000
+        },
+        {
+          "text": "Landmark extracted",
+          "time": 37333
+        },
+        {
+          "text": "Original assignment verified",
+          "time": 42666
+        },
+        {
+          "text": "Detail Agent · Completed",
+          "time": 48000
+        },
+        {
+          "text": "Decision Agent · Active",
+          "time": 53333
+        },
+        {
+          "text": "Customer confirmed the original visit and service details.",
+          "time": 58666
+        },
+        {
+          "text": "Decision Agent · Completed",
+          "time": 64000
+        }
+      ],
+      "references": [],
+      "details": {
+        "customer_id": "CUS001",
+        "appliance": "Air conditioner",
+        "language": "Hinglish",
+        "missing_fields": [],
+        "urgency": "normal",
+        "decision_status": "Confirmed",
+        "human_handoff": false,
+        "intent": "confirm",
+        "preferred_slot": "10:00-12:00",
+        "problem": "AC cooling issue",
+        "landmark": "opposite SBI Bank"
+      },
+      "agents": [
+        {
+          "name": "Calling Agent",
+          "status": "Completed",
+          "task": "Confirm the customer’s visit."
+        },
+        {
+          "name": "Detail Agent",
+          "status": "Completed",
+          "task": "Collect the issue, landmark and time."
+        },
+        {
+          "name": "Decision Agent",
+          "status": "Completed",
+          "task": "Check capacity and update the schedule."
+        }
+      ],
+      "requested": 0,
+      "decision": {
+        "outcome": "Confirmed",
+        "reason": "Customer confirmed the original visit and service details.",
+        "changes": [
+          "Pending → Confirmed"
+        ],
+        "slot": 0,
+        "tech": 0
+      },
+      "started": 0
+    },
+    {
+      "id": "CAL-2006",
+      "appointmentId": "APT-1003",
+      "duration": 81,
+      "phase": "Completed",
+      "messages": [
+        {
+          "role": "System",
+          "text": "Outbound call started",
+          "time": 0
+        },
+        {
+          "role": "Voxora",
+          "text": "Hello, this is Voxora calling to confirm your appliance repair visit scheduled for tomorrow. Press 1 to confirm, 2 to cancel, or 3 to reschedule.",
+          "time": 13500
+        },
+        {
+          "role": "Keypad",
+          "text": "3",
+          "time": 27000
+        },
+        {
+          "role": "Voxora",
+          "text": "What two-hour slot would suit you tomorrow? Visits start at 10 AM, 12 PM, 2 PM or 4 PM.",
+          "time": 40500
+        },
+        {
+          "role": "Customer",
+          "text": "मशीन से पानी निकलता है, बैंक के पास, 10 बजे",
+          "time": 54000
+        },
+        {
+          "role": "Voxora",
+          "text": "Your visit is rescheduled for 10 AM – 12 PM. Thank you.",
+          "time": 67500
+        },
+        {
+          "role": "System",
+          "text": "Call ended · Rescheduled",
+          "time": 81000
+        }
+      ],
+      "events": [
+        {
+          "text": "Calling Agent initialized",
+          "time": 0
+        },
+        {
+          "text": "Customer answered",
+          "time": 6750
+        },
+        {
+          "text": "Customer pressed 3",
+          "time": 13500
+        },
+        {
+          "text": "Calling Agent · Completed",
+          "time": 20250
+        },
+        {
+          "text": "Detail Agent · Active",
+          "time": 27000
+        },
+        {
+          "text": "Preferred time detected · 10:00-12:00",
+          "time": 33750
+        },
+        {
+          "text": "Appliance problem collected",
+          "time": 40500
+        },
+        {
+          "text": "Landmark extracted",
+          "time": 47250
+        },
+        {
+          "text": "Technician availability checked",
+          "time": 54000
+        },
+        {
+          "text": "Detail Agent · Completed",
+          "time": 60750
+        },
+        {
+          "text": "Decision Agent · Active",
+          "time": 67500
+        },
+        {
+          "text": "Requested time available. Visit moved to an open slot.",
+          "time": 74250
+        },
+        {
+          "text": "Decision Agent · Completed",
+          "time": 81000
+        }
+      ],
+      "references": [],
+      "details": {
+        "customer_id": "CUS003",
+        "appliance": "Washing machine",
+        "language": "Hindi",
+        "missing_fields": [],
+        "urgency": "normal",
+        "decision_status": "Rescheduled",
+        "human_handoff": false,
+        "intent": "reschedule",
+        "preferred_slot": "10:00-12:00",
+        "problem": "मशीन से पानी निकलता है",
+        "landmark": "बैंक के पास"
+      },
+      "agents": [
+        {
+          "name": "Calling Agent",
+          "status": "Completed",
+          "task": "Confirm the customer’s visit."
+        },
+        {
+          "name": "Detail Agent",
+          "status": "Completed",
+          "task": "Collect the issue, landmark and time."
+        },
+        {
+          "name": "Decision Agent",
+          "status": "Completed",
+          "task": "Check capacity and update the schedule."
+        }
+      ],
+      "requested": 0,
+      "decision": {
+        "outcome": "Rescheduled",
+        "reason": "Requested time available. Visit moved to an open slot.",
+        "changes": [
+          "Pending → Rescheduled",
+          "Moved from 4 PM – 6 PM to 10 AM – 12 PM.",
+          "No matching waiting customer for 4 PM – 6 PM. Slot released."
+        ],
+        "slot": 0,
+        "tech": 2
+      },
+      "started": 0
+    },
+    {
+      "id": "CAL-2005",
+      "appointmentId": "APT-1004",
+      "duration": 43,
+      "phase": "Completed",
+      "messages": [
+        {
+          "role": "System",
+          "text": "Outbound call started",
+          "time": 0
+        },
+        {
+          "role": "Voxora",
+          "text": "Hello, this is Voxora calling to confirm your appliance repair visit scheduled for tomorrow. Press 1 to confirm, 2 to cancel, or 3 to reschedule.",
+          "time": 7166
+        },
+        {
+          "role": "Keypad",
+          "text": "1",
+          "time": 14333
+        },
+        {
+          "role": "Voxora",
+          "text": "Thank you. What’s wrong with the appliance? Please share a nearby landmark and your preferred time, too.",
+          "time": 21500
+        },
+        {
+          "role": "Customer",
+          "text": "How much will the repair cost?",
+          "time": 28666
+        },
+        {
+          "role": "Voxora",
+          "text": "I don’t have the exact repair cost before an inspection. I’m referring this to a human operator.",
+          "time": 35833
+        },
+        {
+          "role": "System",
+          "text": "Call ended · Human Review",
+          "time": 43000
+        }
+      ],
+      "events": [
+        {
+          "text": "Calling Agent initialized",
+          "time": 0
+        },
+        {
+          "text": "Customer answered",
+          "time": 4777
+        },
+        {
+          "text": "Customer pressed 1",
+          "time": 9555
+        },
+        {
+          "text": "Calling Agent · Completed",
+          "time": 14333
+        },
+        {
+          "text": "Detail Agent · Active",
+          "time": 19111
+        },
+        {
+          "text": "Knowledge base searched · KB-014",
+          "time": 23888
+        },
+        {
+          "text": "Detail Agent · Completed",
+          "time": 28666
+        },
+        {
+          "text": "Decision Agent · Active",
+          "time": 33444
+        },
+        {
+          "text": "Unknown pricing question",
+          "time": 38222
+        },
+        {
+          "text": "Decision Agent · Human handoff",
+          "time": 43000
+        }
+      ],
+      "references": [
+        {
+          "id": "KB-014",
+          "title": "Repair estimates",
+          "excerpt": "Exact charges require an on-site diagnosis."
+        }
+      ],
+      "details": {
+        "customer_id": "CUS004",
+        "appliance": "Microwave",
+        "language": "English",
+        "missing_fields": [
+          "problem",
+          "landmark",
+          "preferred_slot"
+        ],
+        "urgency": "normal",
+        "decision_status": "Human Review",
+        "human_handoff": true,
+        "intent": "confirm"
+      },
+      "agents": [
+        {
+          "name": "Calling Agent",
+          "status": "Completed",
+          "task": "Confirm the customer’s visit."
+        },
+        {
+          "name": "Detail Agent",
+          "status": "Completed",
+          "task": "Collect the issue, landmark and time."
+        },
+        {
+          "name": "Decision Agent",
+          "status": "Human handoff",
+          "task": "Check capacity and update the schedule."
+        }
+      ],
+      "decision": {
+        "outcome": "Human Review",
+        "reason": "Unknown pricing question",
+        "changes": [
+          "Pending → Human Review"
+        ],
+        "slot": 1,
+        "tech": 0
+      },
+      "started": 0
+    },
+    {
+      "id": "CAL-2004",
+      "appointmentId": "APT-1005",
+      "duration": 76,
+      "phase": "Completed",
+      "messages": [
+        {
+          "role": "System",
+          "text": "Outbound call started",
+          "time": 0
+        },
+        {
+          "role": "Voxora",
+          "text": "Hello, this is Voxora calling to confirm your appliance repair visit scheduled for tomorrow. Press 1 to confirm, 2 to cancel, or 3 to reschedule.",
+          "time": 12666
+        },
+        {
+          "role": "Keypad",
+          "text": "1",
+          "time": 25333
+        },
+        {
+          "role": "Voxora",
+          "text": "Thank you. What’s wrong with the appliance? Please share a nearby landmark and your preferred time, too.",
+          "time": 38000
+        },
+        {
+          "role": "Customer",
+          "text": "Screen flickers, opposite Civil Hospital, 12 PM",
+          "time": 50666
+        },
+        {
+          "role": "Voxora",
+          "text": "Thank you. Your visit is confirmed for 12 PM – 2 PM tomorrow.",
+          "time": 63333
+        },
+        {
+          "role": "System",
+          "text": "Call ended · Confirmed",
+          "time": 76000
+        }
+      ],
+      "events": [
+        {
+          "text": "Calling Agent initialized",
+          "time": 0
+        },
+        {
+          "text": "Customer answered",
+          "time": 6333
+        },
+        {
+          "text": "Customer pressed 1",
+          "time": 12666
+        },
+        {
+          "text": "Calling Agent · Completed",
+          "time": 19000
+        },
+        {
+          "text": "Detail Agent · Active",
+          "time": 25333
+        },
+        {
+          "text": "Preferred time detected · 12:00-14:00",
+          "time": 31666
+        },
+        {
+          "text": "Appliance problem collected",
+          "time": 38000
+        },
+        {
+          "text": "Landmark extracted",
+          "time": 44333
+        },
+        {
+          "text": "Original assignment verified",
+          "time": 50666
+        },
+        {
+          "text": "Detail Agent · Completed",
+          "time": 57000
+        },
+        {
+          "text": "Decision Agent · Active",
+          "time": 63333
+        },
+        {
+          "text": "Customer confirmed the original visit and service details.",
+          "time": 69666
+        },
+        {
+          "text": "Decision Agent · Completed",
+          "time": 76000
+        }
+      ],
+      "references": [],
+      "details": {
+        "customer_id": "CUS005",
+        "appliance": "Television",
+        "language": "Hinglish",
+        "missing_fields": [],
+        "urgency": "normal",
+        "decision_status": "Confirmed",
+        "human_handoff": false,
+        "intent": "confirm",
+        "preferred_slot": "12:00-14:00",
+        "problem": "Screen flickers",
+        "landmark": "opposite Civil Hospital"
+      },
+      "agents": [
+        {
+          "name": "Calling Agent",
+          "status": "Completed",
+          "task": "Confirm the customer’s visit."
+        },
+        {
+          "name": "Detail Agent",
+          "status": "Completed",
+          "task": "Collect the issue, landmark and time."
+        },
+        {
+          "name": "Decision Agent",
+          "status": "Completed",
+          "task": "Check capacity and update the schedule."
+        }
+      ],
+      "requested": 1,
+      "decision": {
+        "outcome": "Confirmed",
+        "reason": "Customer confirmed the original visit and service details.",
+        "changes": [
+          "Pending → Confirmed"
+        ],
+        "slot": 1,
+        "tech": 1
+      },
+      "started": 0
+    },
+    {
+      "id": "CAL-2003",
+      "appointmentId": "APT-1007",
+      "duration": 26,
+      "phase": "Completed",
+      "messages": [
+        {
+          "role": "System",
+          "text": "Outbound call started",
+          "time": 0
+        },
+        {
+          "role": "System",
+          "text": "Call ended · No Answer",
+          "time": 26000
+        }
+      ],
+      "events": [
+        {
+          "text": "Calling Agent initialized",
+          "time": 0
+        },
+        {
+          "text": "Calling Agent · Failed",
+          "time": 13000
+        },
+        {
+          "text": "Customer did not answer. The visit is unchanged.",
+          "time": 26000
+        }
+      ],
+      "references": [],
+      "details": {
+        "customer_id": "CUS007",
+        "appliance": "Geyser",
+        "language": "Hinglish",
+        "missing_fields": [
+          "problem",
+          "landmark",
+          "preferred_slot"
+        ],
+        "urgency": "normal",
+        "decision_status": "No Answer",
+        "human_handoff": false
+      },
+      "agents": [
+        {
+          "name": "Calling Agent",
+          "status": "Failed",
+          "task": "Confirm the customer’s visit."
+        },
+        {
+          "name": "Detail Agent",
+          "status": "Waiting",
+          "task": "Collect the issue, landmark and time."
+        },
+        {
+          "name": "Decision Agent",
+          "status": "Waiting",
+          "task": "Check capacity and update the schedule."
+        }
+      ],
+      "decision": {
+        "outcome": "No Answer",
+        "reason": "Customer did not answer. The visit is unchanged.",
+        "changes": [
+          "Pending → No Answer"
+        ],
+        "slot": 2,
+        "tech": 0
+      },
+      "started": 0
+    },
+    {
+      "id": "CAL-2002",
+      "appointmentId": "APT-1008",
+      "duration": 92,
+      "phase": "Completed",
+      "messages": [
+        {
+          "role": "System",
+          "text": "Outbound call started",
+          "time": 0
+        },
+        {
+          "role": "Voxora",
+          "text": "Hello, this is Voxora calling to confirm your appliance repair visit scheduled for tomorrow. Press 1 to confirm, 2 to cancel, or 3 to reschedule.",
+          "time": 15333
+        },
+        {
+          "role": "Keypad",
+          "text": "1",
+          "time": 30666
+        },
+        {
+          "role": "Voxora",
+          "text": "Thank you. What’s wrong with the appliance? Please share a nearby landmark and your preferred time, too.",
+          "time": 46000
+        },
+        {
+          "role": "Customer",
+          "text": "AC cooling issue hai, mandir ke paas, 2 PM",
+          "time": 61333
+        },
+        {
+          "role": "Voxora",
+          "text": "Thank you. Your visit is confirmed for 2 PM – 4 PM tomorrow.",
+          "time": 76666
+        },
+        {
+          "role": "System",
+          "text": "Call ended · Confirmed",
+          "time": 92000
+        }
+      ],
+      "events": [
+        {
+          "text": "Calling Agent initialized",
+          "time": 0
+        },
+        {
+          "text": "Customer answered",
+          "time": 7666
+        },
+        {
+          "text": "Customer pressed 1",
+          "time": 15333
+        },
+        {
+          "text": "Calling Agent · Completed",
+          "time": 23000
+        },
+        {
+          "text": "Detail Agent · Active",
+          "time": 30666
+        },
+        {
+          "text": "Preferred time detected · 14:00-16:00",
+          "time": 38333
+        },
+        {
+          "text": "Appliance problem collected",
+          "time": 46000
+        },
+        {
+          "text": "Landmark extracted",
+          "time": 53666
+        },
+        {
+          "text": "Original assignment verified",
+          "time": 61333
+        },
+        {
+          "text": "Detail Agent · Completed",
+          "time": 69000
+        },
+        {
+          "text": "Decision Agent · Active",
+          "time": 76666
+        },
+        {
+          "text": "Customer confirmed the original visit and service details.",
+          "time": 84333
+        },
+        {
+          "text": "Decision Agent · Completed",
+          "time": 92000
+        }
+      ],
+      "references": [],
+      "details": {
+        "customer_id": "CUS008",
+        "appliance": "Air conditioner",
+        "language": "Hindi",
+        "missing_fields": [],
+        "urgency": "normal",
+        "decision_status": "Confirmed",
+        "human_handoff": false,
+        "intent": "confirm",
+        "preferred_slot": "14:00-16:00",
+        "problem": "AC cooling issue hai",
+        "landmark": "mandir ke paas"
+      },
+      "agents": [
+        {
+          "name": "Calling Agent",
+          "status": "Completed",
+          "task": "Confirm the customer’s visit."
+        },
+        {
+          "name": "Detail Agent",
+          "status": "Completed",
+          "task": "Collect the issue, landmark and time."
+        },
+        {
+          "name": "Decision Agent",
+          "status": "Completed",
+          "task": "Check capacity and update the schedule."
+        }
+      ],
+      "requested": 2,
+      "decision": {
+        "outcome": "Confirmed",
+        "reason": "Customer confirmed the original visit and service details.",
+        "changes": [
+          "Pending → Confirmed"
+        ],
+        "slot": 2,
+        "tech": 2
+      },
+      "started": 0
+    },
+    {
+      "id": "CAL-2001",
+      "appointmentId": "APT-1009",
+      "duration": 68,
+      "phase": "Completed",
+      "messages": [
+        {
+          "role": "System",
+          "text": "Outbound call started",
+          "time": 0
+        },
+        {
+          "role": "Voxora",
+          "text": "Hello, this is Voxora calling to confirm your appliance repair visit scheduled for tomorrow. Press 1 to confirm, 2 to cancel, or 3 to reschedule.",
+          "time": 11333
+        },
+        {
+          "role": "Keypad",
+          "text": "1",
+          "time": 22666
+        },
+        {
+          "role": "Voxora",
+          "text": "Thank you. What’s wrong with the appliance? Please share a nearby landmark and your preferred time, too.",
+          "time": 34000
+        },
+        {
+          "role": "Customer",
+          "text": "Freezer not cooling, near City Park, same time",
+          "time": 45333
+        },
+        {
+          "role": "Voxora",
+          "text": "Thank you. Your visit is confirmed for 4 PM – 6 PM tomorrow.",
+          "time": 56666
+        },
+        {
+          "role": "System",
+          "text": "Call ended · Confirmed",
+          "time": 68000
+        }
+      ],
+      "events": [
+        {
+          "text": "Calling Agent initialized",
+          "time": 0
+        },
+        {
+          "text": "Customer answered",
+          "time": 5666
+        },
+        {
+          "text": "Customer pressed 1",
+          "time": 11333
+        },
+        {
+          "text": "Calling Agent · Completed",
+          "time": 17000
+        },
+        {
+          "text": "Detail Agent · Active",
+          "time": 22666
+        },
+        {
+          "text": "Preferred time detected · 16:00-18:00",
+          "time": 28333
+        },
+        {
+          "text": "Appliance problem collected",
+          "time": 34000
+        },
+        {
+          "text": "Landmark extracted",
+          "time": 39666
+        },
+        {
+          "text": "Original assignment verified",
+          "time": 45333
+        },
+        {
+          "text": "Detail Agent · Completed",
+          "time": 51000
+        },
+        {
+          "text": "Decision Agent · Active",
+          "time": 56666
+        },
+        {
+          "text": "Customer confirmed the original visit and service details.",
+          "time": 62333
+        },
+        {
+          "text": "Decision Agent · Completed",
+          "time": 68000
+        }
+      ],
+      "references": [],
+      "details": {
+        "customer_id": "CUS009",
+        "appliance": "Refrigerator",
+        "language": "English",
+        "missing_fields": [],
+        "urgency": "normal",
+        "decision_status": "Confirmed",
+        "human_handoff": false,
+        "intent": "confirm",
+        "preferred_slot": "16:00-18:00",
+        "problem": "Freezer not cooling",
+        "landmark": "near City Park"
+      },
+      "agents": [
+        {
+          "name": "Calling Agent",
+          "status": "Completed",
+          "task": "Confirm the customer’s visit."
+        },
+        {
+          "name": "Detail Agent",
+          "status": "Completed",
+          "task": "Collect the issue, landmark and time."
+        },
+        {
+          "name": "Decision Agent",
+          "status": "Completed",
+          "task": "Check capacity and update the schedule."
+        }
+      ],
+      "requested": 3,
+      "decision": {
+        "outcome": "Confirmed",
+        "reason": "Customer confirmed the original visit and service details.",
+        "changes": [
+          "Pending → Confirmed"
+        ],
+        "slot": 3,
+        "tech": 1
+      },
+      "started": 0
+    }
+  ],
+  "handoffs": [
+    {
+      "id": "CAL-2005",
+      "appointmentId": "APT-1004",
+      "reason": "Unknown pricing question",
+      "resolved": false,
+      "notes": []
+    }
+  ]
+}
