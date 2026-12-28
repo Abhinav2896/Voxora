@@ -8,8 +8,8 @@ Developed for the **Shramii AI/ML Intern Assignment**.
 
 | Document | Contents |
 | --- | --- |
-| [`architecture.md`](architecture.md) | System architecture, LangGraph 3-agent flow diagram, voice/RAG/database internals, and the production **Booking Platform Integration Design** |
-| [`result.md`](result.md) | Verified results for all **8 assignment test cases** (deterministic + live Gemini/FAISS), live Hinglish voice call verification, SQL/MongoDB checks, LangSmith trace references, and all **10 JSONL fine-tuning samples** |
+| [`design-architecture.md`](design-architecture.md) · [`design-architecture.pdf`](design-architecture.pdf) | System architecture, visual LangGraph 3-agent flow diagrams, voice/RAG/database internals, and the production **Booking Platform Integration Design** |
+| [`result.md`](result.md) · [`result.pdf`](result.pdf) | Verified results for all **8 assignment test cases** (deterministic + live Gemini/FAISS), live Hinglish voice call verification, SQL/MongoDB checks, LangSmith trace references, and all **10 JSONL fine-tuning samples** |
 | [`data/training/voice_extraction.jsonl`](data/training/voice_extraction.jsonl) | Raw 10-sample multilingual Hindi/Hinglish/English extraction JSONL dataset |
 | [`docs/demo-script.md`](docs/demo-script.md) | 3-minute demo walkthrough script |
 | [`DEVELOPMENT_STATUS.md`](DEVELOPMENT_STATUS.md) | Full integration verification log and pass/fail checklist |
@@ -93,8 +93,10 @@ db.call_transcripts.find({ customer_id: "CUS001" }).sort({ started: -1 })
 ```text
 .
 ├── README.md                              # Project overview & setup guide (this file)
-├── architecture.md                        # System diagram, LangGraph flow & integration design
+├── design-architecture.md                 # System diagram, LangGraph flow & integration design
+├── design-architecture.pdf                # Print-ready PDF with rendered vector flowcharts
 ├── result.md                              # 8 test case results, live checks & 10 JSONL samples
+├── result.pdf                             # Print-ready PDF of test results & JSONL samples
 ├── DEVELOPMENT_STATUS.md                  # Integration verification log
 ├── backend/
 │   ├── alembic/versions/

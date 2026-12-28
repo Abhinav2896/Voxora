@@ -6,47 +6,26 @@ This document details the runtime architecture, the LangGraph multi-agent workfl
 
 ## 1. High-Level System Architecture
 
+![Voxora System Architecture](docs/diagrams/system-architecture.svg)
+
+<details>
+<summary>View Mermaid source</summary>
+
 ```mermaid
 flowchart LR
-  subgraph Client["Next.js 16 Operator Dashboard (localhost:3000)"]
-    UI["5 Screens<br/>Overview · Appointments · Simulator · Schedule · Logs"]
-    Audio["Web Audio API<br/>Hands-Free VAD + 8-Band Reactive Waveform"]
-  end
-
-  subgraph Backend["FastAPI Service (127.0.0.1:8000)"]
-    API["REST /api/v1/* & WS /calls/{id}/stream<br/>CORS + Origin Guard + Idempotency"]
-    Svc["Call Command Service<br/>Revision Check · Lock · Tx Boundary"]
-    Graph["LangGraph StateGraph<br/>Calling · Detail · RAG · Decision · Handoff"]
-    Voice["Voice Pipeline<br/>FFmpeg 16kHz WAV + INR Budget Cap"]
-    Outbox["Async Outbox Worker<br/>Exponential Backoff Retry"]
-  end
-
-  subgraph AI["AI, Retrieval & Speech"]
-    Gemini["Google Gemini<br/>gemini-3.5-flash-lite<br/>Structured JSON + Grounded QA"]
-    FAISS["Local FAISS CPU + E5<br/>intfloat/multilingual-e5-small<br/>faq.md + pricing.md"]
-    Sarvam["Sarvam AI<br/>saaras:v4 STT (codemix/transcribe)<br/>bulbul:v4-flash TTS"]
-  end
-
-  subgraph Storage["Data & Observability"]
-    PG[("Supabase PostgreSQL 17<br/>Transactional Source of Truth<br/>Partial Unique Indexes + RLS")]
-    Mongo[("MongoDB Atlas 8<br/>Audit & Transcript Projection<br/>Monotonic Revision Upserts")]
-    LS["LangSmith (Private)<br/>Metadata-Only Operational Traces"]
-  end
-
-  UI -->|"REST JSON + Idempotency-Key"| API
-  Audio <-->|"WebSocket Binary Utterance / WAV"| API
-  API --> Svc
-  API --> Voice
-  Voice -->|"Transcoded WAV / Text"| Sarvam
-  Voice -->|"Transcribed Turn"| Svc
-  Svc --> Graph
-  Graph --> Gemini
-  Graph --> FAISS
-  Svc <-->|"ACID Read/Write + Outbox"| PG
-  PG -->|"Pending Outbox Events"| Outbox
-  Outbox -->|"Idempotent Upsert"| Mongo
-  Svc -.->|"call_id, phase, timings only"| LS
+  UI["Next.js 16 Dashboard"] -->|REST + Idempotency| API["FastAPI Backend"]
+  Audio["Web Audio VAD + Waveform"] <-->|WebSocket Audio| API
+  API --> Graph["LangGraph StateGraph"]
+  Graph --> Gemini["Gemini 3.5 Flash-Lite"]
+  Graph --> FAISS["FAISS + Multilingual E5"]
+  API --> Sarvam["Sarvam Saaras v4 + Bulbul v4-flash"]
+  API --> PG[("Supabase PostgreSQL 17")]
+  PG --> Outbox["Async Outbox Worker"]
+  Outbox --> Mongo[("MongoDB Atlas 8")]
+  API -.->|Metadata-only spans| LS["LangSmith Private"]
 ```
+
+</details>
 
 ### Architectural Principles
 
@@ -60,34 +39,31 @@ flowchart LR
 
 Each REST command or accepted voice utterance runs one turn of a compiled `StateGraph` (`backend/app/graph.py`) keyed by `thread_id = call.id`. Durable call state (`phase`, `revision`, `details`, `clarifications`, `messages`, `events`) is rehydrated from PostgreSQL before each turn and persisted on completion.
 
+![LangGraph Multi-Agent Workflow](docs/diagrams/langgraph-workflow.svg)
+
+<details>
+<summary>View Mermaid source</summary>
+
 ```mermaid
 flowchart TD
-  Start([Turn Start: REST or Voice Command]) --> Prepare["prepare<br/>Record system/keypad/customer message"]
-
-  Prepare -->|"start · answer · keypad · end · unanswered"| Calling["calling_agent<br/>Greeting, DTMF 1/2/3 validation,<br/>cancel, no-answer, disconnect"]
-  Prepare -->|"customer text / voice transcript"| Detail["detail_agent<br/>1. Protective regex check (opt-out / safety)<br/>2. Gemini structured JSON extraction"]
-
-  Calling --> Response["response<br/>Append non-terminal Voxora reply"]
-
-  Detail -->|"intent == question"| RAG["knowledge_retrieval<br/>FAISS E5 top-3 (score >= 0.72)<br/>+ Gemini grounded answer"]
-  Detail -->|"extracted fields / intent / safety"| Decision["decision_agent<br/>Validate intent, slots, capacity,<br/>clarification budget & scheduling"]
-  Detail -->|"1st provider error"| Response
-  Detail -->|"2nd consecutive provider error"| Handoff["human_handoff<br/>Set human_handoff=true<br/>Create operator review case"]
-
-  RAG -->|"supported FAQ answer"| Response
-  RAG -->|"unknown repair price / unsupported"| Handoff
-
-  Decision -->|"opt_out -> Do Not Call<br/>cancel -> Cancelled<br/>all fields valid -> Confirmed / Rescheduled<br/>needs clarification (count < 2)"| Response
-  Decision -->|"urgent safety (smoke/fire/burning)<br/>human requested<br/>no alternative slot<br/>2nd unresolved clarification"| Handoff
-
+  Start(["Start Turn: REST or Voice"]) --> Prepare["prepare: record input"]
+  Prepare -->|start, answer, keypad, end| Calling["calling_agent"]
+  Prepare -->|customer text or voice| Detail["detail_agent"]
+  Calling --> Response["response"]
+  Detail -->|intent == question| RAG["knowledge_retrieval (FAISS + Gemini)"]
+  Detail -->|extracted JSON| Decision["decision_agent"]
+  Detail -->|1st error| Response
+  Detail -->|2nd error| Handoff["human_handoff"]
+  RAG -->|supported answer| Response
+  RAG -->|unknown quote or unsupported| Handoff
+  Decision -->|confirmed, cancelled, rescheduled, opt-out| Response
+  Decision -->|urgent, human, or 2x ambiguous| Handoff
   Handoff --> Response
-
-  Response -->|"Non-terminal turn"| SaveMid["Commit SQL: call revision + response + outbox"]
-  Response -->|"Terminal outcome"| Commit["SQL Write Transaction (FOR UPDATE):<br/>Recheck revision & slot capacity<br/>Update appointment / allocate waitlist<br/>Create handoff / persist opt-out<br/>Write outbox event"]
-
-  Commit --> Out([Return CallSession + Updated Workspace])
-  SaveMid --> Out2([Return CallSession])
+  Response -->|non-terminal| SaveMid["Commit call revision + outbox"]
+  Response -->|terminal| Commit["Atomic SQL commit + waitlist allocation + outbox"]
 ```
+
+</details>
 
 ### Graph State & Routing Contract
 
@@ -140,34 +116,31 @@ flowchart LR
 
 ## 4. Turn-Based Voice & Reactive Audio Pipeline
 
+![Voice Pipeline](docs/diagrams/voice-pipeline.svg)
+
+<details>
+<summary>View Mermaid source</summary>
+
 ```mermaid
 sequenceDiagram
-  participant U as Customer (Browser Mic/Speaker)
+  participant U as Customer Mic/Speaker
   participant FE as Next.js VoiceConsole
-  participant WS as FastAPI WS /calls/{id}/stream
-  participant FF as FFmpeg (16kHz Mono WAV)
-  participant SV as Sarvam AI (STT / TTS)
+  participant WS as FastAPI WebSocket
+  participant FF as FFmpeg 16kHz WAV
+  participant SV as Sarvam STT/TTS
   participant LG as LangGraph + Gemini + PG
-
-  Note over FE,WS: Assistant Speech Playback (TTS)
-  FE->>WS: {"type": "speak"}
-  WS->>SV: bulbul:v4-flash (hi-IN / en-IN, shubh_enhi_ads)
-  SV-->>WS: Base64 WAV audio
-  WS-->>FE: audio.start -> binary WAV -> audio.end
-  FE->>U: Play WAV via Web Audio AnalyserNode (8-band live waveform)
-
-  Note over U,FE: Hands-Free Voice Capture (Details Phase)
-  FE->>U: Auto-listen starts once playback finishes (RMS VAD)
-  U->>FE: Customer speaks (EN/HI/Hinglish); 1.5s silence auto-submits
-  FE->>WS: utterance.start (mime, command_id) + binary WebM/Opus + utterance.end
-  WS->>FF: Transcode to 16kHz 16-bit mono WAV, verify <=30s & RMS>=80
-  FF-->>WS: Clean WAV bytes + duration
-  WS->>SV: Reserve INR budget -> saaras:v4 (codemix / transcribe)
-  SV-->>WS: Transcript text
-  WS->>LG: Calls.turn(call_id, Reply(text), command_id, revision)
-  LG-->>WS: Committed Result (call + optional workspace)
-  WS-->>FE: Ordered envelopes (transcript.final -> agent.state -> details -> decision -> call.updated/completed)
+  FE->>WS: speak request
+  WS->>SV: bulbul:v4-flash TTS
+  SV-->>FE: WAV stream -> 8-band waveform
+  U->>FE: Hands-free VAD (1.5s pause)
+  FE->>WS: utterance.start + WebM + utterance.end
+  WS->>FF: Mono 16kHz WAV + RMS >= 80
+  WS->>SV: saaras:v4 STT (codemix / transcribe)
+  WS->>LG: Calls.turn() -> SQL + Outbox
+  LG-->>FE: Ordered state + decision envelopes
 ```
+
+</details>
 
 - **Voice UX:** The 65-bar waveform stays completely flat during silence/idle and animates via real-time 8-band Web Audio frequency analysis only when Voxora or the customer is actively speaking.
 - **Budget & retry safety:** `Voice.reserve()` atomically increments `demo_workspace.speech_microunits` in PostgreSQL *before* calling Sarvam. Both STT and TTS use `max_retries=0` and a 15 s timeout; Keypad TTS greetings are cached in an in-memory LRU cache (`max 16`). If voice fails or budget is exhausted (`429`), Text Mode remains immediately available.
@@ -209,45 +182,30 @@ sequenceDiagram
 
 ### End-to-End Integration Sequence
 
+![Booking Platform Integration Design](docs/diagrams/integration-design.svg)
+
+<details>
+<summary>View Mermaid source</summary>
+
 ```mermaid
 sequenceDiagram
-  autonumber
-  participant BP as Booking Platform (CRM/FSM)
-  participant AD as Voxora Integration Adapter
+  participant BP as Booking Platform
+  participant AD as Integration Adapter
   participant PG as Voxora PostgreSQL
-  participant AG as LangGraph + Telephony (Twilio/Exotel)
-  participant WK as Outbound Webhook & Audit Worker
-  participant MG as MongoDB Audit Store
-
-  Note over BP,PG: 1. Inbound Sync (Booking Platform -> Voxora)
-  BP->>AD: POST /integrations/v1/webhooks/bookings<br/>X-Signature (HMAC-SHA256), X-Event-Id, source_revision
-  AD->>PG: Verify signature & deduplicate (inbound_webhook_events)<br/>Upsert external booking + customer opt-out
-  AD-->>BP: 200 OK {ack_event_id, stored_revision}
-
-  Note over PG,AG: 2. Automated Confirmation Campaign
-  PG->>AG: Schedule outbound calls for tomorrow's Pending visits (respecting DNC & IST calling hours)
-  AG->>PG: Commit call outcome, extracted details, handoff & outbox_event atomically
-
-  Note over PG,BP: 3. Outbound Sync (Voxora -> Booking Platform)
-  PG-->>WK: Poll undelivered outbox_events
-  WK->>MG: Upsert transcript, extracted JSON & decision log (monotonic revision)
-  WK->>BP: POST /partner/v1/appointments/{external_id}/confirmation<br/>Idempotency-Key: call_id:revision + expected_source_revision
-  alt Accepted (200 / 201)
-    BP-->>WK: 200 OK {new_source_revision, schedule_state}
-    WK->>PG: Mark outbox_event delivered & update stored source_revision
-  else Version / Capacity Conflict (409)
-    BP-->>WK: 409 Conflict {current_revision, available_slots}
-    WK->>PG: Record conflict, preserve booking, open Human Review case
-  else Transient 5xx / Timeout
-    BP-->>WK: 503 / Timeout
-    WK->>PG: Increment attempts & schedule exponential backoff (max 8 retries -> DLQ)
-  end
-
-  Note over BP,AD: 4. Periodic Reconciliation (Every 15 min)
-  AD->>BP: GET /partner/v1/appointments?service_date=tomorrow&updated_since=cursor
-  BP-->>AD: Delta page + next_cursor
-  AD->>PG: Reconcile missed cancellations, tech reassignments & opt-outs
+  participant AG as LangGraph + Telephony
+  participant WK as Outbox & Audit Worker
+  BP->>AD: Signed webhook (HMAC + event_id + rev)
+  AD->>PG: Deduplicate and upsert booking
+  AD-->>BP: 200 OK after commit
+  PG->>AG: Run confirmation call
+  AG->>PG: Commit outcome + outbox_event
+  PG-->>WK: Drain outbox -> MongoDB Atlas
+  WK->>BP: POST confirmation (Idempotency-Key + expected_rev)
+  BP-->>WK: 200 Accepted / 409 Conflict / 5xx Backoff Retry
+  AD->>BP: 15-min cursor reconciliation poll
 ```
+
+</details>
 
 ### API & Webhook Contracts
 

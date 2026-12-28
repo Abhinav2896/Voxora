@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 530" width="1040" height="530" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="iarr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#115443"/>
+    </marker>
+    <marker id="iarr-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#9E7630"/>
+    </marker>
+    <marker id="iarr-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B5473A"/>
+    </marker>
+  </defs>
+
+  <rect width="1040" height="530" rx="14" fill="#FAFBF8" stroke="#DCE5DE" stroke-width="1.5"/>
+
+  <!-- Participants (5 columns: x = 104, 312, 520, 728, 936) -->
+  <g>
+    <rect x="22" y="18" width="164" height="48" rx="9" fill="#1E3342"/>
+    <text x="104" y="39" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">Booking Platform</text>
+    <text x="104" y="55" text-anchor="middle" font-size="9.5" fill="#C4D6E4">CRM / Dispatch FSM</text>
+    <line x1="104" y1="66" x2="104" y2="508" stroke="#B7C6D1" stroke-width="1.4" stroke-dasharray="4,4"/>
+
+    <rect x="230" y="18" width="164" height="48" rx="9" fill="#115443"/>
+    <text x="312" y="39" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">Integration Adapter</text>
+    <text x="312" y="55" text-anchor="middle" font-size="9.5" fill="#D5ECE0">HMAC · Dedup · Sync</text>
+    <line x1="312" y1="66" x2="312" y2="508" stroke="#B4CCBF" stroke-width="1.4" stroke-dasharray="4,4"/>
+
+    <rect x="438" y="18" width="164" height="48" rx="9" fill="#115443"/>
+    <text x="520" y="39" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">Voxora PostgreSQL</text>
+    <text x="520" y="55" text-anchor="middle" font-size="9.5" fill="#D5ECE0">Bookings · Outbox · DLQ</text>
+    <line x1="520" y1="66" x2="520" y2="508" stroke="#B4CCBF" stroke-width="1.4" stroke-dasharray="4,4"/>
+
+    <rect x="646" y="18" width="164" height="48" rx="9" fill="#8C6520"/>
+    <text x="728" y="39" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">LangGraph + Telephony</text>
+    <text x="728" y="55" text-anchor="middle" font-size="9.5" fill="#FCEFD4">Twilio / Exotel · AI</text>
+    <line x1="728" y1="66" x2="728" y2="508" stroke="#DEC99E" stroke-width="1.4" stroke-dasharray="4,4"/>
+
+    <rect x="854" y="18" width="164" height="48" rx="9" fill="#3B534A"/>
+    <text x="936" y="39" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">Outbox &amp; Audit Worker</text>
+    <text x="936" y="55" text-anchor="middle" font-size="9.5" fill="#D5ECE0">MongoDB + Webhooks</text>
+    <line x1="936" y1="66" x2="936" y2="508" stroke="#B4CCBF" stroke-width="1.4" stroke-dasharray="4,4"/>
+  </g>
+
+  <!-- Phase 1 banner -->
+  <rect x="26" y="80" width="988" height="22" rx="5" fill="#E6F3EC"/>
+  <text x="38" y="95" font-size="10.5" font-weight="700" fill="#115443">PHASE 1 · INBOUND SYNC (BOOKING CREATED / UPDATED / CANCELLED / DNC OPT-OUT)</text>
+
+  <line x1="104" y1="122" x2="309" y2="122" stroke="#115443" stroke-width="1.7" marker-end="url(#iarr)"/>
+  <text x="206" y="116" text-anchor="middle" font-size="10" font-weight="600" fill="#112A22">POST /webhooks/bookings (HMAC + event_id + rev)</text>
+
+  <line x1="312" y1="148" x2="517" y2="148" stroke="#115443" stroke-width="1.7" marker-end="url(#iarr)"/>
+  <text x="414" y="142" text-anchor="middle" font-size="10" fill="#3B534A">Deduplicate event_id · Upsert if rev &gt; stored</text>
+
+  <line x1="312" y1="172" x2="107" y2="172" stroke="#115443" stroke-width="1.4" stroke-dasharray="5,3" marker-end="url(#iarr)"/>
+  <text x="206" y="167" text-anchor="middle" font-size="10" fill="#115443">200 OK (ack only after SQL commit)</text>
+
+  <!-- Phase 2 banner -->
+  <rect x="26" y="190" width="988" height="22" rx="5" fill="#FDF6E7"/>
+  <text x="38" y="205" font-size="10.5" font-weight="700" fill="#8C6520">PHASE 2 · AUTOMATED CONFIRMATION CAMPAIGN (RESPECTING DNC &amp; IST CALLING HOURS)</text>
+
+  <line x1="520" y1="232" x2="725" y2="232" stroke="#9E7630" stroke-width="1.7" marker-end="url(#iarr-g)"/>
+  <text x="622" y="226" text-anchor="middle" font-size="10" font-weight="600" fill="#112A22">Dial eligible Pending visits for tomorrow</text>
+
+  <line x1="728" y1="258" x2="523" y2="258" stroke="#9E7630" stroke-width="1.7" marker-end="url(#iarr-g)"/>
+  <text x="626" y="252" text-anchor="middle" font-size="10" fill="#3B534A">Commit outcome, details, handoff + outbox_event</text>
+
+  <!-- Phase 3 banner -->
+  <rect x="26" y="276" width="988" height="22" rx="5" fill="#E6F3EC"/>
+  <text x="38" y="291" font-size="10.5" font-weight="700" fill="#115443">PHASE 3 · OUTBOUND SYNC, AUDIT PROJECTION &amp; FAILURE HANDLING</text>
+
+  <line x1="520" y1="318" x2="933" y2="318" stroke="#115443" stroke-width="1.7" marker-end="url(#iarr)"/>
+  <text x="726" y="312" text-anchor="middle" font-size="10" fill="#3B534A">Drain pending outbox_events → Monotonic upsert into MongoDB Atlas</text>
+
+  <line x1="936" y1="344" x2="107" y2="344" stroke="#115443" stroke-width="1.8" marker-end="url(#iarr)"/>
+  <text x="520" y="338" text-anchor="middle" font-size="10" font-weight="600" fill="#112A22">POST /partner/v1/appointments/{ext_id}/confirmation (Idempotency-Key + expected_rev)</text>
+
+  <!-- Alt box: Success vs Conflict vs Retry -->
+  <rect x="44" y="356" width="952" height="84" rx="8" fill="#FFFFFF" stroke="#C5D8CD" stroke-width="1.2"/>
+  <line x1="104" y1="376" x2="517" y2="376" stroke="#115443" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#iarr)"/>
+  <text x="310" y="371" text-anchor="middle" font-size="9.8" font-weight="600" fill="#115443">200 Accepted → Mark outbox delivered &amp; store new source_revision</text>
+
+  <line x1="104" y1="402" x2="517" y2="402" stroke="#B5473A" stroke-width="1.5" marker-end="url(#iarr-r)"/>
+  <text x="310" y="397" text-anchor="middle" font-size="9.8" font-weight="600" fill="#B5473A">409 Conflict (slot/rev changed) → Preserve booking &amp; create Human Review ticket</text>
+
+  <line x1="104" y1="428" x2="933" y2="428" stroke="#9E7630" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#iarr-g)"/>
+  <text x="520" y="423" text-anchor="middle" font-size="9.8" font-weight="600" fill="#8C6520">5xx / Timeout → Exponential backoff (2s → 5m, max 8 attempts, same Idempotency-Key) → Operator DLQ</text>
+
+  <!-- Phase 4 banner -->
+  <rect x="26" y="452" width="988" height="22" rx="5" fill="#EEF3F7"/>
+  <text x="38" y="467" font-size="10.5" font-weight="700" fill="#1E3342">PHASE 4 · PERIODIC CURSOR RECONCILIATION (EVERY 15 MIN — RECOVERS DROPPED WEBHOOKS)</text>
+
+  <line x1="312" y1="494" x2="107" y2="494" stroke="#1E3342" stroke-width="1.6" marker-end="url(#iarr)"/>
+  <text x="210" y="489" text-anchor="middle" font-size="9.8" fill="#1E3342">GET /appointments?updated_since=cursor</text>
+  <line x1="312" y1="494" x2="517" y2="494" stroke="#1E3342" stroke-width="1.6" marker-end="url(#iarr)"/>
+  <text x="415" y="489" text-anchor="middle" font-size="9.8" fill="#1E3342">Sync deltas &amp; advance cursor_token</text>
+</svg>

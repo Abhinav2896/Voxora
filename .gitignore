@@ -8,3 +8,5 @@
 backend/*.db*
 backend/.rag/
 *.pdf
+!design-architecture.pdf
+!result.pdf
